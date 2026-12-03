@@ -1,56 +1,56 @@
 # NBA player prop projections: held-out validation
 
-Generated 2026-12-02T09:09:39.864Z by `app/scripts/nba/train-props.mjs`. Snapshot built 2026-12-02T09:09:28Z.
+Generated 2026-12-03T13:36:49.589Z by `app/scripts/nba/train-props.mjs`. Snapshot built 2026-12-03T13:36:35Z.
 
 **Method.** Expected minutes and per-minute rates are exponentially weighted from earlier games only, scaled by expected pace and (points only) opponent defense. Counts follow a negative binomial whose spread was fit on 2021-2024 and scored on 2025-2027 (2027 partial). Results are conditional on the player playing. Baselines: "last 10 games" hit rate (what most prop sites show) and a Poisson model with the same average (no extra spread).
 
 Fitted spread (negative binomial size r = r0 x mean^beta; lower = wider): {"points":{"r0":0.25,"beta":1.25},"rebounds":{"r0":1.5,"beta":1.25},"assists":{"r0":3,"beta":1},"fg3m":{"r0":4,"beta":1.25}}
 
-## Points (lines 10, 15, 20, 25, 30+; 61,612 player-games, 308,060 line checks)
+## Points (lines 10, 15, 20, 25, 30+; 61,770 player-games, 308,850 line checks)
 
 | Method | Brier | Log loss |
 |---|---|---|
 | Last-10-games hit rate | 0.0972 | 0.3192 |
-| Poisson (no extra spread) | 0.0972 | 0.3690 |
+| Poisson (no extra spread) | 0.0972 | 0.3689 |
 | SportsPilot without pace/defense | 0.0921 | 0.2954 |
 | NBA-PROPS-v1.0 | 0.0918 | 0.2946 |
 
 | Our chance | n | Avg predicted | Actually hit |
 |---|---|---|---|
-| 0-10% | 175200 | 0.023 | 0.028 |
-| 10-20% | 34087 | 0.145 | 0.161 |
-| 20-30% | 20928 | 0.247 | 0.270 |
-| 30-40% | 15972 | 0.348 | 0.368 |
-| 40-50% | 12674 | 0.448 | 0.465 |
-| 50-60% | 10593 | 0.550 | 0.563 |
-| 60-70% | 9498 | 0.649 | 0.659 |
-| 70-80% | 8584 | 0.749 | 0.745 |
-| 80-90% | 8308 | 0.852 | 0.836 |
-| 90-100% | 12216 | 0.956 | 0.940 |
+| 0-10% | 175629 | 0.023 | 0.028 |
+| 10-20% | 34184 | 0.145 | 0.160 |
+| 20-30% | 20987 | 0.247 | 0.270 |
+| 30-40% | 16016 | 0.348 | 0.368 |
+| 40-50% | 12705 | 0.448 | 0.465 |
+| 50-60% | 10628 | 0.550 | 0.563 |
+| 60-70% | 9520 | 0.649 | 0.659 |
+| 70-80% | 8611 | 0.749 | 0.745 |
+| 80-90% | 8328 | 0.852 | 0.836 |
+| 90-100% | 12242 | 0.956 | 0.940 |
 
-## Rebounds (lines 4, 6, 8, 10, 12+; 61,612 player-games, 308,060 line checks)
+## Rebounds (lines 4, 6, 8, 10, 12+; 61,770 player-games, 308,850 line checks)
 
 | Method | Brier | Log loss |
 |---|---|---|
 | Last-10-games hit rate | 0.1037 | 0.3368 |
-| Poisson (no extra spread) | 0.0992 | 0.3260 |
-| SportsPilot without pace/defense | 0.0983 | 0.3138 |
+| Poisson (no extra spread) | 0.0992 | 0.3259 |
+| SportsPilot without pace/defense | 0.0983 | 0.3137 |
 | NBA-PROPS-v1.0 | 0.0982 | 0.3136 |
 
 | Our chance | n | Avg predicted | Actually hit |
 |---|---|---|---|
-| 0-10% | 165784 | 0.024 | 0.028 |
-| 10-20% | 35491 | 0.145 | 0.145 |
-| 20-30% | 23741 | 0.248 | 0.244 |
-| 30-40% | 18256 | 0.348 | 0.343 |
-| 40-50% | 14926 | 0.449 | 0.437 |
-| 50-60% | 12820 | 0.548 | 0.528 |
-| 60-70% | 10502 | 0.649 | 0.627 |
-| 70-80% | 9564 | 0.749 | 0.727 |
-| 80-90% | 8186 | 0.850 | 0.819 |
-| 90-100% | 8790 | 0.953 | 0.931 |
+| 0-10% | 166201 | 0.024 | 0.028 |
+| 10-20% | 35587 | 0.145 | 0.145 |
+| 20-30% | 23801 | 0.248 | 0.244 |
+| 30-40% | 18311 | 0.348 | 0.343 |
+| 40-50% | 14959 | 0.449 | 0.437 |
+| 50-60% | 12855 | 0.548 | 0.528 |
+| 60-70% | 10531 | 0.649 | 0.627 |
+| 70-80% | 9586 | 0.749 | 0.727 |
+| 80-90% | 8205 | 0.850 | 0.819 |
+| 90-100% | 8814 | 0.953 | 0.931 |
 
-## Assists (lines 2, 4, 6, 8, 10+; 61,612 player-games, 308,060 line checks)
+## Assists (lines 2, 4, 6, 8, 10+; 61,770 player-games, 308,850 line checks)
 
 | Method | Brier | Log loss |
 |---|---|---|
@@ -61,38 +61,38 @@ Fitted spread (negative binomial size r = r0 x mean^beta; lower = wider): {"poin
 
 | Our chance | n | Avg predicted | Actually hit |
 |---|---|---|---|
-| 0-10% | 180844 | 0.018 | 0.021 |
-| 10-20% | 28654 | 0.146 | 0.150 |
-| 20-30% | 18521 | 0.248 | 0.253 |
-| 30-40% | 15367 | 0.349 | 0.355 |
-| 40-50% | 13600 | 0.448 | 0.449 |
-| 50-60% | 11144 | 0.549 | 0.537 |
-| 60-70% | 9672 | 0.650 | 0.647 |
-| 70-80% | 8964 | 0.749 | 0.737 |
-| 80-90% | 9294 | 0.851 | 0.843 |
-| 90-100% | 12000 | 0.955 | 0.946 |
+| 0-10% | 181276 | 0.018 | 0.021 |
+| 10-20% | 28734 | 0.146 | 0.150 |
+| 20-30% | 18570 | 0.248 | 0.253 |
+| 30-40% | 15408 | 0.349 | 0.355 |
+| 40-50% | 13637 | 0.448 | 0.449 |
+| 50-60% | 11177 | 0.549 | 0.537 |
+| 60-70% | 9703 | 0.650 | 0.647 |
+| 70-80% | 8986 | 0.749 | 0.737 |
+| 80-90% | 9323 | 0.851 | 0.842 |
+| 90-100% | 12036 | 0.955 | 0.946 |
 
-## Threes (lines 1, 2, 3, 4, 5+; 61,612 player-games, 308,060 line checks)
+## Threes (lines 1, 2, 3, 4, 5+; 61,770 player-games, 308,850 line checks)
 
 | Method | Brier | Log loss |
 |---|---|---|
 | Last-10-games hit rate | 0.1204 | 0.3820 |
 | Poisson (no extra spread) | 0.1149 | 0.3642 |
 | SportsPilot without pace/defense | 0.1146 | 0.3593 |
-| NBA-PROPS-v1.0 | 0.1146 | 0.3593 |
+| NBA-PROPS-v1.0 | 0.1146 | 0.3592 |
 
 | Our chance | n | Avg predicted | Actually hit |
 |---|---|---|---|
-| 0-10% | 147324 | 0.026 | 0.035 |
-| 10-20% | 37831 | 0.146 | 0.164 |
-| 20-30% | 25734 | 0.248 | 0.266 |
-| 30-40% | 20001 | 0.348 | 0.358 |
-| 40-50% | 16800 | 0.449 | 0.454 |
-| 50-60% | 14643 | 0.549 | 0.547 |
-| 60-70% | 13902 | 0.650 | 0.649 |
-| 70-80% | 13398 | 0.749 | 0.732 |
-| 80-90% | 11970 | 0.848 | 0.838 |
-| 90-100% | 6457 | 0.934 | 0.914 |
+| 0-10% | 147683 | 0.026 | 0.035 |
+| 10-20% | 37933 | 0.146 | 0.164 |
+| 20-30% | 25798 | 0.248 | 0.266 |
+| 30-40% | 20060 | 0.348 | 0.358 |
+| 40-50% | 16844 | 0.449 | 0.454 |
+| 50-60% | 14679 | 0.549 | 0.547 |
+| 60-70% | 13943 | 0.650 | 0.649 |
+| 70-80% | 13438 | 0.749 | 0.732 |
+| 80-90% | 12003 | 0.848 | 0.838 |
+| 90-100% | 6469 | 0.934 | 0.913 |
 
 ## Limits
 
