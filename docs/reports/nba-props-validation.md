@@ -1,6 +1,6 @@
 # NBA player prop projections: held-out validation
 
-Generated 2026-12-10T01:36:06.995Z by `app/scripts/nba/train-props.mjs`. Snapshot built 2026-12-10T01:35:49Z.
+Generated 2026-12-11T04:31:38.011Z by `app/scripts/nba/train-props.mjs`. Snapshot built 2026-12-11T04:31:20Z.
 
 **Method.** Expected minutes and per-minute rates are exponentially weighted from earlier games only, scaled by expected pace and (points only) opponent defense. Counts follow a negative binomial whose spread was fit on 2021-2024 and scored on 2025-2027 (2027 partial). Results are conditional on the player playing. Baselines: "last 10 games" hit rate (what most prop sites show) and a Poisson model with the same average (no extra spread).
 
