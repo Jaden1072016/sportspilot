@@ -1,47 +1,47 @@
 # NBA pregame model: walk-forward validation
 
-Generated 2026-12-22T18:02:45.799Z by `app/scripts/nba/train-pregame.mjs`. Data snapshot built 2026-12-22T18:02:42Z, last game 2026-12-21.
+Generated 2026-12-23T17:58:58.004Z by `app/scripts/nba/train-pregame.mjs`. Data snapshot built 2026-12-23T17:58:55Z, last game 2026-12-22.
 
 **Method.** For each test season S, every model is fit only on seasons 2010..S-1 and evaluated on S. Team ratings are updated game by game using results available before tip-off. The ESPN-published sportsbook spread is shown as a **comparison baseline only**; it is never a model input.
 
 Rating hyperparameters tuned on 2010-2016 only: k=0.035, carry=0.65, cap=24. Margin RMSE on tuning seasons 11.93 pts.
 
-## All test games (2019-2027, n=10660)
-
-| Model | Brier | Log loss | Accuracy | ECE |
-|---|---|---|---|---|
-| Home-court only (constant) | 0.2476 | 0.6885 | 0.556 | 0.0286 |
-| Win-percentage (legacy v0.1 input) | 0.2238 | 0.6385 | 0.634 | 0.0308 |
-| Margin rating only | 0.2176 | 0.6246 | 0.651 | 0.0065 |
-| NBA-PREGAME-v1.0 base | 0.2171 | 0.6237 | 0.653 | 0.0156 |
-
-## Same games, where an ESPN market line exists (n=10653)
+## All test games (2019-2027, n=10663)
 
 | Model | Brier | Log loss | Accuracy | ECE |
 |---|---|---|---|---|
 | Home-court only (constant) | 0.2477 | 0.6885 | 0.556 | 0.0287 |
-| Win-percentage (legacy v0.1 input) | 0.2238 | 0.6385 | 0.634 | 0.0309 |
-| Margin rating only | 0.2175 | 0.6245 | 0.651 | 0.0065 |
-| NBA-PREGAME-v1.0 base | 0.2170 | 0.6236 | 0.653 | 0.0155 |
-| Sportsbook spread (comparison only) | 0.2072 | 0.6010 | 0.675 | 0.0116 |
+| Win-percentage (legacy v0.1 input) | 0.2239 | 0.6386 | 0.634 | 0.0308 |
+| Margin rating only | 0.2176 | 0.6246 | 0.651 | 0.0063 |
+| NBA-PREGAME-v1.0 base | 0.2171 | 0.6238 | 0.653 | 0.0156 |
 
-## Lineup-aware variant (lineup-confirmed scenario, n=10659)
+## Same games, where an ESPN market line exists (n=10656)
+
+| Model | Brier | Log loss | Accuracy | ECE |
+|---|---|---|---|---|
+| Home-court only (constant) | 0.2477 | 0.6885 | 0.556 | 0.0288 |
+| Win-percentage (legacy v0.1 input) | 0.2238 | 0.6385 | 0.634 | 0.0309 |
+| Margin rating only | 0.2176 | 0.6245 | 0.651 | 0.0064 |
+| NBA-PREGAME-v1.0 base | 0.2171 | 0.6237 | 0.653 | 0.0154 |
+| Sportsbook spread (comparison only) | 0.2072 | 0.6010 | 0.675 | 0.0115 |
+
+## Lineup-aware variant (lineup-confirmed scenario, n=10662)
 
 Uses who actually played (from the box score) to measure missing rotation value. This is what the model can do **only when a verified inactive list is available before tip**. Late scratches make the live version weaker than this.
 
 | Model | Brier | Log loss | Accuracy | ECE |
 |---|---|---|---|---|
-| Base (no availability) | 0.2171 | 0.6237 | 0.653 | 0.0156 |
+| Base (no availability) | 0.2171 | 0.6238 | 0.653 | 0.0156 |
 | Lineup-aware | 0.2128 | 0.6134 | 0.662 | 0.0065 |
-| Lineup-aware, market-line games only (n=10652) | 0.2127 | 0.6133 | 0.662 | 0.0062 |
+| Lineup-aware, market-line games only (n=10655) | 0.2127 | 0.6133 | 0.662 | 0.0062 |
 | Sportsbook spread on same games | 0.2072 | 0.6010 | 0.675 | 0.0116 |
 
 ## Paired bootstrap, log-loss difference (negative = first model better), 95% interval
 
-- Base vs win-percentage baseline: -0.0148 [-0.0192, -0.0099]
-- Base vs rating-only: -0.0008 [-0.0021, 0.0006]
-- Base vs sportsbook line: 0.0226 [0.0188, 0.0266]
-- Lineup-aware vs base: -0.0103 [-0.0130, -0.0075]
+- Base vs win-percentage baseline: -0.0148 [-0.0193, -0.0106]
+- Base vs rating-only: -0.0008 [-0.0021, 0.0005]
+- Base vs sportsbook line: 0.0227 [0.0187, 0.0261]
+- Lineup-aware vs base: -0.0104 [-0.0133, -0.0071]
 
 ## By season (base model vs market line)
 
@@ -55,7 +55,7 @@ Uses who actually played (from the box score) to measure missing rotation value.
 | 2024 | 1319 | 0.2106 | 0.6085 | 0.5842 (1319) |
 | 2025 | 1321 | 0.2102 | 0.6065 | 0.5860 (1321) |
 | 2026 | 1322 | 0.2071 | 0.6021 | 0.5785 (1321) |
-| 2027 | 435 | 0.2264 | 0.6454 | 0.6048 (435) |
+| 2027 | 438 | 0.2273 | 0.6472 | 0.6050 (438) |
 
 ## Calibration of base model (all test games)
 
@@ -63,10 +63,10 @@ Uses who actually played (from the box score) to measure missing rotation value.
 |---|---|---|---|---|
 | 0-10% | 36 | 0.078 | 0.111 | 0.044-0.253 |
 | 10-20% | 320 | 0.161 | 0.172 | 0.134-0.217 |
-| 20-30% | 780 | 0.256 | 0.279 | 0.249-0.312 |
+| 20-30% | 781 | 0.256 | 0.280 | 0.250-0.313 |
 | 30-40% | 1248 | 0.351 | 0.363 | 0.337-0.390 |
-| 40-50% | 1555 | 0.452 | 0.464 | 0.439-0.489 |
-| 50-60% | 1985 | 0.551 | 0.555 | 0.533-0.576 |
+| 40-50% | 1556 | 0.452 | 0.463 | 0.439-0.488 |
+| 50-60% | 1986 | 0.551 | 0.554 | 0.532-0.576 |
 | 60-70% | 1917 | 0.648 | 0.634 | 0.612-0.655 |
 | 70-80% | 1633 | 0.748 | 0.727 | 0.705-0.749 |
 | 80-90% | 1011 | 0.843 | 0.807 | 0.782-0.830 |
@@ -80,8 +80,8 @@ Uses who actually played (from the box score) to measure missing rotation value.
 | 10-20% | 318 | 0.161 | 0.145 | 0.110-0.188 |
 | 20-30% | 728 | 0.254 | 0.255 | 0.225-0.288 |
 | 30-40% | 1273 | 0.355 | 0.354 | 0.328-0.381 |
-| 40-50% | 1661 | 0.451 | 0.456 | 0.432-0.480 |
-| 50-60% | 1951 | 0.551 | 0.555 | 0.532-0.577 |
+| 40-50% | 1663 | 0.451 | 0.456 | 0.432-0.480 |
+| 50-60% | 1952 | 0.551 | 0.554 | 0.532-0.576 |
 | 60-70% | 1954 | 0.650 | 0.650 | 0.629-0.671 |
 | 70-80% | 1611 | 0.747 | 0.743 | 0.721-0.764 |
 | 80-90% | 985 | 0.843 | 0.808 | 0.782-0.831 |
