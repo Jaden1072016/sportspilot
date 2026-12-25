@@ -1,6 +1,6 @@
 # NBA pregame model: walk-forward validation
 
-Generated 2026-12-24T17:50:18.122Z by `app/scripts/nba/train-pregame.mjs`. Data snapshot built 2026-12-24T17:50:15Z, last game 2026-12-23.
+Generated 2026-12-25T17:51:29.075Z by `app/scripts/nba/train-pregame.mjs`. Data snapshot built 2026-12-25T17:51:26Z, last game 2026-12-23.
 
 **Method.** For each test season S, every model is fit only on seasons 2010..S-1 and evaluated on S. Team ratings are updated game by game using results available before tip-off. The ESPN-published sportsbook spread is shown as a **comparison baseline only**; it is never a model input.
 
